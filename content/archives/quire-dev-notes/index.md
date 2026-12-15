@@ -18,11 +18,11 @@ description: "从 Lumenveil（光幕）到 Quire（书帖）的两天：shadcn t
 toc: true
 ---
 
-12-14 下午把 hansen-web 换成 Tailwind v4 + shadcn（PR #49）。改完回头打开博客，还是 Lumenveil 那套毛玻璃。两个站并排放，像两个人写的。
+把 hansen-web 换成 Tailwind v4 + shadcn。改完回头打开博客，还是 Lumenveil 那套毛玻璃。两个站并排放，像两个人写的。
 
 换主题本来可以再等一等。hansen-web 那次把配色、字号、圆角整个重定了一遍，全都从 shadcn 的语义 token 推出来。再回头看博客，卡片上压着模糊，底色半透明，两套东西放一起对不上。
 
-旧主题 Lumenveil 的仓库已经冻结。新仓库另开一个，叫 hugo-theme-quire，博客 `hugo.toml` 的 theme 字段改成这个名字。当天 15:09，新主题导进 blog，commit 2082ee2。代码是整层搬过来的，搬不动的部分留在旧仓库。
+旧主题 Lumenveil 的仓库已经冻结。新仓库另开一个，叫 hugo-theme-quire，博客 `hugo.toml` 的 theme 字段改成这个名字。新主题导进 blog。代码是整层搬过来的，搬不动的部分留在旧仓库。
 
 时间上很紧。12-14 导入，12-15 出 PR #1 的 token 层，接下来 PR #2 到 #15 一路排到 12-16 凌晨收尾。
 
@@ -49,7 +49,7 @@ node scripts/build-tokens.mjs          # 重新生成
 node scripts/build-tokens.mjs --check  # 生成物过期就非零退出
 ```
 
-`--check` 给 CI 用。tokens.json 改了忘了重新生成，页面用的还是上一版的值，这种错靠眼睛很难看出来。stale 就直接 exit 1。
+`--check` 给 CI 用。tokens.json 改了忘了重新生成，页面用的还是上一版的值，这种错靠眼睛很难看出来。
 
 生成物里排的内容是固定的：先是语义 token，再是圆角、字体、几何，接着 `themeOnly` 里博客独有的那组（状态色、点赞、告警），然后是一长串旧名 alias，末尾是断点和 z-index 的刻度——断点三档，480、760、980。深色挂在 `:root` 上，浅色走 `html[data-theme="light"]`，两边各出一份。
 
