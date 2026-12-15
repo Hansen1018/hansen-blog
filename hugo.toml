@@ -1,6 +1,7 @@
 baseURL = 'https://blog.hansendong.top/'
 title = "Hansen's Blog"
-theme = 'hugo-theme-lumenveil'
+theme = 'hugo-theme-quire'
+disableKinds = ['taxonomy', 'term']
 
 defaultContentLanguage = 'zh-cn'
 
@@ -85,13 +86,9 @@ enableRobotsTXT = true
     pageRef = '/archives'
     weight = 20
   [[menus.main]]
-    name = '分类'
-    pageRef = '/categories'
+    name = '娱乐'
+    pageRef = '/entertainment'
     weight = 30
-  [[menus.main]]
-    name = '标签'
-    pageRef = '/tags'
-    weight = 40
   [[menus.main]]
     name = '友链'
     pageRef = '/friends'
