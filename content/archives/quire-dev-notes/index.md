@@ -14,7 +14,7 @@ tags:
 - Quire
 - shadcn
 - 主题开发
-description: "从 Lumenveil（光幕）到 Quire（书帖）的两天：Quire 主题开发手记。"
+description: "Quire 主题开发手记：从 Lumenveil（光幕）到书帖的两天。"
 toc: true
 ---
 
