@@ -14,7 +14,7 @@ tags:
 - Quire
 - shadcn
 - 主题开发
-description: "从 Lumenveil（光幕）到 Quire（书帖）的两天：shadcn token 怎么从 tokens.json 生成、官网线上颜色和文档里给的不一样、19 个 CSS 文件去玻璃、archives 重做、娱乐页接 NeoDB，以及手机上糊成实线的 1px dashed。"
+description: "从 Lumenveil（光幕）到 Quire（书帖）的两天：Quire 主题开发手记。"
 toc: true
 ---
 
