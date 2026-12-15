@@ -22,7 +22,7 @@ toc: true
 
 换主题本来可以再等一等。hansen-web 那次把配色、字号、圆角整个重定了一遍，全都从 shadcn 的语义 token 推出来。再回头看博客，卡片上压着模糊，底色半透明，两套东西放一起对不上。
 
-旧主题 Lumenveil 的仓库已经冻结。新仓库另开一个，叫 hugo-theme-quire，博客 `hugo.toml` 的 theme 字段改成这个名字。新主题导进 blog。代码是整层搬过来的，搬不动的部分留在旧仓库。
+旧主题 [Lumenveil](https://github.com/Hansen1018/hugo-theme-lumenveil) 的仓库已经冻结。新仓库另开一个，叫 [hugo-theme-quire](https://github.com/Hansen1018/hugo-theme-quire)，博客 `hugo.toml` 的 theme 字段改成这个名字。新主题导进 blog。代码是整层搬过来的，搬不动的部分留在旧仓库。
 
 时间上很紧。12-14 导入，12-15 出 PR #1 的 token 层，接下来 PR #2 到 #15 一路排到 12-16 凌晨收尾。
 
@@ -157,8 +157,6 @@ PR #8：正文底部的上一篇/下一篇卡片，底色从 `--card` 换成 `--
 PR #15：README 中英双语重写（`README.md` 和 `README.zh.md`），24 张截图。浅色深色各一套，桌面 1440×1800，手机 390×1500，六个页面：home、archives、post、entertainment、friends、about。旧图删干净。`hugo.toml` 的 tags 里去掉 `aurora`、`glassmorphism`。
 
 这两天 PR 几乎一事一个，连起来看是一条线：先把 token 层立起来，颜色对齐到官网，把玻璃拆掉，再重做两个列表页，补卡片样式和文档。顺序反过来会多绕一圈——颜色没定时改组件，等色板一改还得回来再改一遍。
-
-十几个 PR 都 squash 合并，合并说明写英文，提交作者 Hansen1018。仓库根目录里还有 `verify.py` 和 `dark-check.py` 两个检查脚本，配色改完顺手跑一遍。
 
 ## 文件都在哪
 
