@@ -6,7 +6,7 @@ lastmod: 2026-12-16 03:42:00+08:00
 draft: false
 views: 0
 cover: images/quire-dev-notes-cover.png
-cover_caption: "从光幕到书帖 · shadcn 中性色 · 两天"
+cover_caption: "从光幕到书帖 · shadcn UI · 两天"
 categories:
 - theme
 tags:

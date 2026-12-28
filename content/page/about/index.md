@@ -23,7 +23,7 @@ Hi~👋
 - 🤖 **Vibe Coding 体验** —— 和 AI 协作写代码的真实记录
 - ✍️ **长文笔记** —— 一些值得展开的想法
 
-主题用的是自己写的 [Lumenveil](https://github.com/Hansen1018/hugo-theme-lumenveil)，主打玻璃质感 + 极光背景 + 长文阅读体验。开源，GPL-3.0。
+主题用的是自己写的 [Quire](https://github.com/Hansen1018/hugo-theme-quire)——shadcn UI组件库、浅色/深色、长文阅读体验。开源，GPL-3.0。
 
 ## 博客历史
 
@@ -35,6 +35,7 @@ Hi~👋
 - **2022** —— 用 Notion 当 CMS，写得更少了
 - **2024** —— 重新捡起 Hugo
 - **2026** —— 自己写了 Lumenveil 主题，上线 `blog.hansendong.top`
+- **2026** —— 主题重做为 Quire：shadcn UI组件库、浅色/深色，重做归档页与娱乐页
 
 ## 保持联系
 

@@ -75,6 +75,7 @@ enableRobotsTXT = true
   service = 'artalk'
   server = 'https://artalk.hansendong.top'
   site = "Hansen's Blog"
+  emoticons = '/artalk-emoticons.json'
 
 [menus]
   [[menus.main]]

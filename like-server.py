@@ -18,6 +18,7 @@ import json
 import os
 import re
 import sys
+import threading
 import uuid
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
@@ -27,6 +28,7 @@ LIKE_FILE = '/var/www/blog/likes.json'
 PORT = 1313
 COOKIE_NAME = 'lumenveil_uid'
 COOKIE_MAX_AGE = 31536000  # 1 year
+LIKE_LOCK = threading.Lock()
 
 PAGE_KEY_RE = re.compile(r'^[a-zA-Z0-9/_.-]+$')
 UID_RE = re.compile(r'^[a-zA-Z0-9-]{8,64}$')
@@ -88,7 +90,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         parsed = urlparse(self.path)
-        if parsed.path.startswith('/api/like/state'):
+        if parsed.path.startswith('/api/like/state') or parsed.path.startswith('/api/like/count'):
             qs = parse_qs(parsed.query)
             key = qs.get('key', [''])[0]
             if not self._validate_key(key):
@@ -111,17 +113,19 @@ class Handler(SimpleHTTPRequestHandler):
             uid, is_new = get_or_create_uid(self.headers.get('Cookie'))
             cookie = set_cookie_header(uid) if is_new else None
 
-            likes = load_likes()
-            entry = likes.setdefault(key, {"count": 0, "voters": []})
+            with LIKE_LOCK:
+                likes = load_likes()
+                entry = likes.setdefault(key, {"count": 0, "voters": []})
+                entry.setdefault("voters", [])
 
-            if uid in entry["voters"]:
-                # Already liked — no-op, return current state
-                return self._send_json(200, {'count': entry["count"], 'liked': True, 'already': True}, set_cookie=cookie)
-
-            entry["voters"].append(uid)
-            entry["count"] += 1
-            save_likes(likes)
-            return self._send_json(200, {'count': entry["count"], 'liked': True}, set_cookie=cookie)
+                if uid in entry["voters"]:
+                    result = {'count': entry["count"], 'liked': True, 'already': True}
+                else:
+                    entry["voters"].append(uid)
+                    entry["count"] += 1
+                    save_likes(likes)
+                    result = {'count': entry["count"], 'liked': True}
+            return self._send_json(200, result, set_cookie=cookie)
         self.send_response(404)
         self.end_headers()
 
